@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان تقييم موقع Loving Homes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2C3E50;
+            --secondary: #E67E22;
+            --accent: #27AE60;
+            --bg: #F8F9FA;
+            --white: #FFFFFF;
+            --text: #333333;
+            --border: #E0E0E0;
+            --shadow: 0 4px 20px rgba(44,62,80,0.10);
+            --radius: 14px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .survey-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a252f 100%);
+            color: white;
+            padding: 50px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .survey-header::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: -60px;
+            width: 200px; height: 200px;
+            background: rgba(230,126,34,0.15);
+            border-radius: 50%;
+        }
+
+        .survey-header::after {
+            content: '';
+            position: absolute;
+            bottom: -40px; right: -40px;
+            width: 150px; height: 150px;
+            background: rgba(39,174,96,0.10);
+            border-radius: 50%;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-badge i { color: var(--secondary); }
+
+        .survey-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .survey-header p {
+            font-size: 1rem;
+            opacity: 0.85;
+            max-width: 550px;
+            margin: 0 auto 25px;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .meta-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.10);
+            border-radius: 30px;
+            padding: 5px 15px;
+            font-size: 0.85rem;
+        }
+
+        .meta-chip i { color: var(--secondary); font-size: 0.8rem; }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            background: white;
+            padding: 16px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #E8ECF0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), #f39c12);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 35px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .section-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .icon-blue { background: #EBF0FF; color: var(--primary); }
+        .icon-orange { background: #FEF3E8; color: var(--secondary); }
+        .icon-green { background: #E8F8F0; color: var(--accent); }
+        .icon-purple { background: #F3E8FF; color: #8e44ad; }
+
+        .section-header-text h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .section-header-text span {
+            font-size: 0.8rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        /* Question */
+        .question-block {
+            margin-bottom: 28px;
+        }
+
+        .question-block:last-child { margin-bottom: 0; }
+
+        .question-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .required-star { color: #e74c3c; margin-right: 3px; }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            gap: 6px;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+
+        .star-rating input { display: none; }
+
+        .star-rating label {
+            font-size: 1.9rem;
+            color: #D5D8DC;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.15s;
+            line-height: 1;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: #F39C12;
+        }
+
+        .star-rating label:hover { transform: scale(1.15); }
+
+        .star-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 0 2px;
+        }
+
+        /* Radio & Checkbox */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .options-grid.single-col { grid-template-columns: 1fr; }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .option-item:hover {
+            border-color: var(--secondary);
+            background: #FEF9F5;
+            color: var(--primary);
+        }
+
+        .option-item input[type="radio"],
+        .option-item input[type="checkbox"] {
+            accent-color: var(--secondary);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option-item:has(input:checked) {
+            border-color: var(--secondary);
+            background: #FEF3E8;
+            color: var(--primary);
+        }
+
+        /* Scale (1-5 horizontal) */
+        .scale-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .scale-btn {
+            flex: 1;
+            padding: 12px 5px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #777;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .scale-btn:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .scale-btn.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: white;
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        /* Textarea */
+        .survey-textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 90px;
+            transition: border-color 0.2s;
+            color: var(--text);
+            background: #FAFAFA;
+        }
+
+        .survey-textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+        }
+
+        /* Divider */
+        .q-divider {
+            height: 1px;
+            background: var(--bg);
+            margin: 20px 0;
+        }
+
+        /* Submit Area */
+        .submit-area {
+            text-align: center;
+            padding: 10px 0 20px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--secondary), #f39c12);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(230,126,34,0.35);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(230,126,34,0.45);
+        }
+
+        .submit-btn:active { transform: translateY(0); }
+
+        .submit-note {
+            margin-top: 14px;
+            font-size: 0.82rem;
+            color: #999;
+        }
+
+        /* Success Screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 30px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-screen h2 {
+            font-size: 1.7rem;
+            color: var(--primary);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .success-screen p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .results-summary {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: right;
+        }
+
+        .results-summary h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid #E8ECF0;
+            font-size: 0.88rem;
+        }
+
+        .result-row:last-child { border-bottom: none; }
+        .result-label { color: #666; }
+        .result-stars { color: #F39C12; font-weight: 700; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .section-card { padding: 22px 18px; }
+            .survey-header h1 { font-size: 1.6rem; }
+            .header-meta { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="survey-header">
+    <div class="logo-badge">
+        <i class="fa-solid fa-paw"></i>
+        Loving Homes — Dog Hotel
+    </div>
+    <h1>استبيان تقييم الموقع الإلكتروني</h1>
+    <p>آراؤك تساعدنا على تحسين تجربة المستخدم وجودة التصميم. يستغرق الاستبيان 3-5 دقائق.</p>
+    <div class="header-meta">
+        <div class="meta-chip"><i class="fa-regular fa-clock"></i> 3-5 دقائق</div>
+        <div class="meta-chip"><i class="fa-solid fa-lock"></i> إجابات سرية</div>
+        <div class="meta-chip"><i class="fa-solid fa-list-check"></i> 18 سؤال</div>
+    </div>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-wrapper">
+    <div class="progress-info">
+        <span>تقدمك في الاستبيان</span>
+        <span id="progressText">0%</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<!-- Main Form -->
+<div class="container">
+<form id="surveyForm" novalidate>
+
+    <!-- =========================================================
+         القسم الأول: معلومات المشارك
+    ========================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-icon icon-blue"><i class="fa-solid fa-user"></i></div>
+            <div class="section-header-text">
+                <h2>القسم الأول: معلومات المشارك</h2>
+                <span>للتصنيف الديموغرافي فقط — اختياري</span>
+            </div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">1</span>
+                ما هو مدى خبرتك باستخدام الإنترنت والمواقع الإلكترونية؟
+            </div>
+            <div class="options-grid">
+                <label class="option-item">
+                    <input type="radio" name="q1" value="beginner">
+                    <i class="fa-solid fa-seedling" style="color:#27AE60"></i> مبتدئ
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q1" value="medium">
+                    <i class="fa-solid fa-star-half-stroke" style="color:#E67E22"></i> متوسط
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q1" value="advanced">
+                    <i class="fa-solid fa-bolt" style="color:#2980b9"></i> متقدم
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q1" value="expert">
+                    <i class="fa-solid fa-crown" style="color:#8e44ad"></i> خبير
+                </label>
+            </div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q2 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">2</span>
+                ما الجهاز الذي استخدمته لتصفح الموقع؟ (يمكن اختيار أكثر من واحد)
+            </div>
+            <div class="options-grid">
+                <label class="option-item">
+                    <input type="checkbox" name="q2" value="mobile">
+                    <i class="fa-solid fa-mobile-screen" style="color:#E67E22"></i> هاتف ذكي
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="q2" value="tablet">
+                    <i class="fa-solid fa-tablet-screen-button" style="color:#2980b9"></i> جهاز لوحي
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="q2" value="laptop">
+                    <i class="fa-solid fa-laptop" style="color:#27AE60"></i> لابتوب
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="q2" value="desktop">
+                    <i class="fa-solid fa-desktop" style="color:#8e44ad"></i> كمبيوتر مكتبي
+                </label>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         القسم الثاني: اختبار سهولة الاستخدام (Usability Testing)
+    ========================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-icon icon-orange"><i class="fa-solid fa-computer-mouse"></i></div>
+            <div class="section-header-text">
+                <h2>القسم الثاني: اختبار سهولة الاستخدام</h2>
+                <span>Usability Testing — قابلية الاستخدام والوظائف</span>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">3</span>
+                كيف تقيّم سهولة التنقل بين أقسام الموقع (القائمة العلوية)؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="star-rating">
+                <input type="radio" name="q3" id="q3s5" value="5" required>
+                <label for="q3s5" title="ممتاز">&#9733;</label>
+                <input type="radio" name="q3" id="q3s4" value="4">
+                <label for="q3s4" title="جيد جداً">&#9733;</label>
+                <input type="radio" name="q3" id="q3s3" value="3">
+                <label for="q3s3" title="مقبول">&#9733;</label>
+                <input type="radio" name="q3" id="q3s2" value="2">
+                <label for="q3s2" title="ضعيف">&#9733;</label>
+                <input type="radio" name="q3" id="q3s1" value="1">
+                <label for="q3s1" title="ضعيف جداً">&#9733;</label>
+            </div>
+            <div class="star-labels"><span>ضعيف جداً</span><span>ممتاز</span></div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q4 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">4</span>
+                هل استطعت إيجاد معلومات الأسعار والحزم بسهولة؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="options-grid single-col">
+                <label class="option-item">
+                    <input type="radio" name="q4" value="yes_easy" required>
+                    نعم، وجدتها بسهولة فورية
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q4" value="yes_some_effort">
+                    نعم، لكن احتجت بعض الوقت
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q4" value="difficult">
+                    وجدت بعض الصعوبة في الإيجاد
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q4" value="no">
+                    لم أتمكن من إيجادها
+                </label>
+            </div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q5 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">5</span>
+                كيف كانت تجربتك مع نموذج الحجز (Booking Form)؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="options-grid single-col">
+                <label class="option-item">
+                    <input type="radio" name="q5" value="very_easy" required>
+                    سهل جداً وواضح
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q5" value="easy">
+                    سهل بشكل عام
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q5" value="confusing">
+                    بعض الحقول كانت محيرة
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q5" value="not_tried">
+                    لم أجرب النموذج
+                </label>
+            </div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q6 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">6</span>
+                هل واجهت أي مشاكل تقنية أثناء تصفح الموقع؟
+            </div>
+            <div class="options-grid single-col">
+                <label class="option-item">
+                    <input type="radio" name="q6" value="no_problems">
+                    لا، كل شيء عمل بشكل ممتاز
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q6" value="slow_loading">
+                    بطء في تحميل الصفحة
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q6" value="broken_elements">
+                    عناصر لم تظهر بشكل صحيح
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q6" value="other">
+                    مشاكل أخرى (اذكرها أدناه)
+                </label>
+            </div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q7 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">7</span>
+                هل ميزة تبديل اللغة (عربي/إنجليزي) عملت بشكل صحيح؟
+            </div>
+            <div class="options-grid">
+                <label class="option-item">
+                    <input type="radio" name="q7" value="yes_perfect">
+                    <i class="fa-solid fa-circle-check" style="color:#27AE60"></i> نعم، بشكل مثالي
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q7" value="yes_issues">
+                    <i class="fa-solid fa-triangle-exclamation" style="color:#E67E22"></i> نعم، مع بعض الأخطاء
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q7" value="no">
+                    <i class="fa-solid fa-circle-xmark" style="color:#e74c3c"></i> لم تعمل
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q7" value="not_tested">
+                    <i class="fa-solid fa-minus" style="color:#999"></i> لم أجربها
+                </label>
+            </div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q8 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">8</span>
+                كيف تقيّم سرعة استجابة الموقع على جهازك؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="star-rating">
+                <input type="radio" name="q8" id="q8s5" value="5" required>
+                <label for="q8s5" title="سريع جداً">&#9733;</label>
+                <input type="radio" name="q8" id="q8s4" value="4">
+                <label for="q8s4" title="سريع">&#9733;</label>
+                <input type="radio" name="q8" id="q8s3" value="3">
+                <label for="q8s3" title="مقبول">&#9733;</label>
+                <input type="radio" name="q8" id="q8s2" value="2">
+                <label for="q8s2" title="بطيء">&#9733;</label>
+                <input type="radio" name="q8" id="q8s1" value="1">
+                <label for="q8s1" title="بطيء جداً">&#9733;</label>
+            </div>
+            <div class="star-labels"><span>بطيء جداً</span><span>سريع جداً</span></div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q9 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">9</span>
+                ما المميزة الأكثر فائدة في الموقع؟ (اختر واحدة)
+            </div>
+            <div class="options-grid">
+                <label class="option-item">
+                    <input type="radio" name="q9" value="packages">
+                    عرض الحزم والأسعار
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q9" value="booking">
+                    نموذج الحجز المباشر
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q9" value="services">
+                    قسم الخدمات المفصّل
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q9" value="language">
+                    دعم اللغة العربية
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q9" value="contact">
+                    معلومات التواصل
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q9" value="design_feel">
+                    المظهر العام الجميل
+                </label>
+            </div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q10 - Open -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">10</span>
+                هل لاحظت أي شيء مفقود أو تود إضافته إلى الموقع؟
+            </div>
+            <textarea class="survey-textarea" name="q10" placeholder="مثال: إضافة صور للغرف، قسم آراء العملاء، خريطة الموقع..."></textarea>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         القسم الثالث: تقييم التصميم البصري
+    ========================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-icon icon-green"><i class="fa-solid fa-palette"></i></div>
+            <div class="section-header-text">
+                <h2>القسم الثالث: تقييم التصميم البصري</h2>
+                <span>Design Evaluation — الجماليات والوضوح البصري</span>
+            </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">11</span>
+                كيف تقيّم الألوان المستخدمة في الموقع؟ (كحلي + برتقالي + أخضر)
+                <span class="required-star">*</span>
+            </div>
+            <div class="star-rating">
+                <input type="radio" name="q11" id="q11s5" value="5" required>
+                <label for="q11s5" title="ممتاز">&#9733;</label>
+                <input type="radio" name="q11" id="q11s4" value="4">
+                <label for="q11s4" title="جيد جداً">&#9733;</label>
+                <input type="radio" name="q11" id="q11s3" value="3">
+                <label for="q11s3" title="مقبول">&#9733;</label>
+                <input type="radio" name="q11" id="q11s2" value="2">
+                <label for="q11s2" title="ضعيف">&#9733;</label>
+                <input type="radio" name="q11" id="q11s1" value="1">
+                <label for="q11s1" title="ضعيف جداً">&#9733;</label>
+            </div>
+            <div class="star-labels"><span>لا تناسب</span><span>مناسبة جداً</span></div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q12 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">12</span>
+                كيف تجد وضوح النصوص وسهولة قراءتها؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="star-rating">
+                <input type="radio" name="q12" id="q12s5" value="5" required>
+                <label for="q12s5">&#9733;</label>
+                <input type="radio" name="q12" id="q12s4" value="4">
+                <label for="q12s4">&#9733;</label>
+                <input type="radio" name="q12" id="q12s3" value="3">
+                <label for="q12s3">&#9733;</label>
+                <input type="radio" name="q12" id="q12s2" value="2">
+                <label for="q12s2">&#9733;</label>
+                <input type="radio" name="q12" id="q12s1" value="1">
+                <label for="q12s1">&#9733;</label>
+            </div>
+            <div class="star-labels"><span>صعب القراءة</span><span>واضح جداً</span></div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q13 - Scale -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">13</span>
+                على مقياس من 1 إلى 5، ما مدى احترافية مظهر الموقع؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="scale-row" id="scaleQ13">
+                <button type="button" class="scale-btn" data-value="1" data-name="q13">1</button>
+                <button type="button" class="scale-btn" data-value="2" data-name="q13">2</button>
+                <button type="button" class="scale-btn" data-value="3" data-name="q13">3</button>
+                <button type="button" class="scale-btn" data-value="4" data-name="q13">4</button>
+                <button type="button" class="scale-btn" data-value="5" data-name="q13">5</button>
+            </div>
+            <input type="hidden" name="q13" id="q13val">
+            <div class="scale-labels"><span>غير احترافي</span><span>احترافي جداً</span></div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q14 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">14</span>
+                هل تصميم الموقع ينقل إحساساً بالثقة والاهتمام بالحيوانات الأليفة؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="options-grid single-col">
+                <label class="option-item">
+                    <input type="radio" name="q14" value="strongly_agree" required>
+                    أوافق بشدة — يشعرني بالثقة التامة
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q14" value="agree">
+                    أوافق — يعطي انطباعاً إيجابياً
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q14" value="neutral">
+                    محايد — لا يعطي انطباعاً واضحاً
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="q14" value="disagree">
+                    لا أوافق — يحتاج تحسيناً
+                </label>
+            </div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q15 -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">15</span>
+                كيف تقيّم تصميم الموقع على الهاتف (Responsiveness)؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="star-rating">
+                <input type="radio" name="q15" id="q15s5" value="5" required>
+                <label for="q15s5">&#9733;</label>
+                <input type="radio" name="q15" id="q15s4" value="4">
+                <label for="q15s4">&#9733;</label>
+                <input type="radio" name="q15" id="q15s3" value="3">
+                <label for="q15s3">&#9733;</label>
+                <input type="radio" name="q15" id="q15s2" value="2">
+                <label for="q15s2">&#9733;</label>
+                <input type="radio" name="q15" id="q15s1" value="1">
+                <label for="q15s1">&#9733;</label>
+            </div>
+            <div class="star-labels"><span>سيء جداً</span><span>ممتاز</span></div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q16 - Open -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">16</span>
+                ما الجزء الأكثر جاذبية بصرياً في الموقع؟ ولماذا؟
+            </div>
+            <textarea class="survey-textarea" name="q16" placeholder="مثال: صورة الهيرو جميلة جداً وتعطي إحساساً بالدفء، أو بطاقات الخدمات منظمة ومرتبة..."></textarea>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         القسم الرابع: التقييم العام والتوصية
+    ========================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-icon icon-purple"><i class="fa-solid fa-chart-simple"></i></div>
+            <div class="section-header-text">
+                <h2>القسم الرابع: التقييم العام</h2>
+                <span>Overall Assessment — الانطباع الكلي</span>
+            </div>
+        </div>
+
+        <!-- Q17 - NPS -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">17</span>
+                ما مدى احتمال توصيتك بخدمات Loving Homes لشخص آخر يمتلك كلباً؟
+                <span class="required-star">*</span>
+            </div>
+            <div class="scale-row" id="scaleQ17">
+                <button type="button" class="scale-btn" data-value="1" data-name="q17">1</button>
+                <button type="button" class="scale-btn" data-value="2" data-name="q17">2</button>
+                <button type="button" class="scale-btn" data-value="3" data-name="q17">3</button>
+                <button type="button" class="scale-btn" data-value="4" data-name="q17">4</button>
+                <button type="button" class="scale-btn" data-value="5" data-name="q17">5</button>
+            </div>
+            <input type="hidden" name="q17" id="q17val">
+            <div class="scale-labels"><span>لن أوصي أبداً</span><span>سأوصي بالتأكيد</span></div>
+        </div>
+
+        <div class="q-divider"></div>
+
+        <!-- Q18 - Open Final -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">18</span>
+                ما هو أبرز تعليق أو اقتراح لديك لتحسين الموقع؟
+            </div>
+            <textarea class="survey-textarea" name="q18" rows="5" placeholder="شاركنا أي ملاحظات إضافية — كل رأي يساعدنا على التحسين..."></textarea>
+        </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-area">
+        <button type="submit" class="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+            إرسال الاستبيان
+        </button>
+        <p class="submit-note"><i class="fa-solid fa-shield-halved"></i> إجاباتك محمية وتُستخدم لأغراض أكاديمية فقط (BTEC Unit 6)</p>
+    </div>
+
+</form>
+
+<!-- Success Screen -->
+<div class="success-screen" id="successScreen">
+    <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <h2>شكراً جزيلاً! 🐾</h2>
+    <p>تم استلام ردودك بنجاح. مشاركتك تساهم في تطوير مشروع Loving Homes.</p>
+
+    <div class="results-summary" id="resultsSummary">
+        <h3><i class="fa-solid fa-chart-bar" style="color:var(--secondary)"></i> ملخص تقييمك</h3>
+        <!-- Filled by JS -->
+    </div>
+
+    <p style="color:#999; font-size:0.85rem; margin-top:10px;">
+        <i class="fa-solid fa-graduation-cap"></i> مشروع BTEC Level 3 — Unit 6: Website Development
+    </p>
+</div>
+
+</div><!-- end container -->
+
+<script>
+    // ── Progress Bar ──────────────────────────────────────────
+    const requiredFields = ['q3','q4','q5','q8','q11','q12','q13','q14','q15','q17'];
+    let filled = new Set();
+
+    function updateProgress() {
+        const pct = Math.round((filled.size / requiredFields.length) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = pct + '%';
+    }
+
+    document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
+        input.addEventListener('change', () => {
+            const name = input.name;
+            if (requiredFields.includes(name)) {
+                filled.add(name);
+                updateProgress();
+            }
+        });
+    });
+
+    // ── Scale Buttons ─────────────────────────────────────────
+    document.querySelectorAll('.scale-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const name = btn.dataset.name;
+            document.querySelectorAll(`.scale-btn[data-name="${name}"]`).forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(name + 'val').value = btn.dataset.value;
+            if (requiredFields.includes(name)) {
+                filled.add(name);
+                updateProgress();
+            }
+        });
+    });
+
+    // ── Form Submit ───────────────────────────────────────────
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Validate required star ratings
+        const starRequired = [
+            {name: 'q3', label: 'سهولة التنقل'},
+            {name: 'q8', label: 'سرعة الاستجابة'},
+            {name: 'q11', label: 'تقييم الألوان'},
+            {name: 'q12', label: 'وضوح النصوص'},
+            {name: 'q15', label: 'تصميم الهاتف'},
+        ];
+        for (const field of starRequired) {
+            if (!document.querySelector(`input[name="${field.name}"]:checked`)) {
+                alert(`الرجاء تقييم: ${field.label}`);
+                return;
+            }
+        }
+
+        // Validate radios
+        const radioRequired = [
+            {name: 'q4', label: 'إيجاد الأسعار'},
+            {name: 'q5', label: 'تجربة الحجز'},
+            {name: 'q14', label: 'الثقة والاهتمام'},
+        ];
+        for (const field of radioRequired) {
+            if (!document.querySelector(`input[name="${field.name}"]:checked`)) {
+                alert(`الرجاء الإجابة على: ${field.label}`);
+                return;
+            }
+        }
+
+        // Validate scale
+        if (!document.getElementById('q13val').value) {
+            alert('الرجاء تقييم احترافية مظهر الموقع (السؤال 13)');
+            return;
+        }
+        if (!document.getElementById('q17val').value) {
+            alert('الرجاء الإجابة على سؤال التوصية (السؤال 17)');
+            return;
+        }
+
+        // Build summary
+        const getStars = (name) => {
+            const checked = document.querySelector(`input[name="${name}"]:checked`);
+            return checked ? '★'.repeat(checked.value) + '☆'.repeat(5 - checked.value) : 'N/A';
+        };
+        const getScale = (id) => {
+            const v = document.getElementById(id + 'val').value;
+            return v ? v + '/5' : 'N/A';
+        };
+
+        const summaryHTML = `
+            <div class="result-row"><span class="result-label">سهولة التنقل</span><span class="result-stars">${getStars('q3')}</span></div>
+            <div class="result-row"><span class="result-label">سرعة الاستجابة</span><span class="result-stars">${getStars('q8')}</span></div>
+            <div class="result-row"><span class="result-label">تناسب الألوان</span><span class="result-stars">${getStars('q11')}</span></div>
+            <div class="result-row"><span class="result-label">وضوح النصوص</span><span class="result-stars">${getStars('q12')}</span></div>
+            <div class="result-row"><span class="result-label">احترافية التصميم</span><span class="result-stars">${getScale('q13')}</span></div>
+            <div class="result-row"><span class="result-label">تصميم الهاتف</span><span class="result-stars">${getStars('q15')}</span></div>
+            <div class="result-row"><span class="result-label">احتمالية التوصية</span><span class="result-stars">${getScale('q17')}</span></div>
+        `;
+        document.getElementById('resultsSummary').querySelector('h3').insertAdjacentHTML('afterend', summaryHTML);
+
+        // Show success
+        document.getElementById('surveyForm').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+        document.getElementById('successScreen').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('progressText').textContent = '100%';
+    });
+</script>
+
+</body>
+</html>
